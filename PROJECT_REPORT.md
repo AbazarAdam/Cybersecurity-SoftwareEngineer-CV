@@ -22,7 +22,7 @@ To provide a centralized, professional platform for hiring managers and technica
 - **Digital Badges Gallery**: Visual representation of achievements (Ethical Hacker, FortiGate Operator, Cyber Threat Management, Network Defense).
 - **Project Showcase**: Detailed breakdown of major security projects:
     - **CyberGuardX**: AI-driven web security assessment platform with ML phishing detection, OWASP scanner, and breach detection.
-    - **CyberThreatX (v1.0)**: SOC-in-a-Box platform with real-time log ingestion, Sigma-based detection, ML anomaly scoring, and Docker deployment.
+    - **CyberThreatX (v1.2)**: SOC-in-a-Box platform with real-time log ingestion, 88 Sigma rules mapped to MITRE ATT&CK, alert correlation, explainable anomaly scoring, and Docker-ready packaging.
     - **ReconMaster**: Advanced automated reconnaissance framework with parallel subdomain enumeration, Nmap scanning, stealth controls, and structured reporting.
     - *Impact*: Proves ability to build and secure complex offensive and defensive systems.
     - **Fawrico Platform**: Delivered security assessments, vulnerability analysis, and QA testing to strengthen platform stability and data protection.
@@ -72,12 +72,14 @@ To provide a centralized, professional platform for hiring managers and technica
     - ML-based Phishing URL Detection.
     - Automated OWASP Top 10 Vulnerability Scanner.
 
-### **CyberThreatX v1.0 (SOC-in-a-Box Platform)**
-- Engineered lightweight SOC platform with real-time log ingestion and Sigma-based detection.
+### **CyberThreatX v1.2 (SOC-in-a-Box Platform)**
+- Flask/SQLite SOC platform ingesting EVTX/JSON/CSV logs in real time and evaluating 88 Sigma rules mapped to MITRE ATT&CK, with a live coverage matrix.
 - **Key Features**:
-    - Flask dashboard with alert triage, RBAC, and correlation engine.
-    - ML-driven anomaly scoring and threat intelligence enrichment.
-    - Containerized deployment using Docker.
+    - Correlation engine grouping alerts into incidents (brute force, multi-stage attack chains, bursts).
+    - Explainable anomaly scoring (novelty, severity, off-hours).
+    - Analyst workflow: filtering, bulk triage, RBAC, audit log, OTX threat-intel enrichment, UI-configurable log folder, duplicate-safe re-scans.
+    - Hardened with CSRF protection and login rate limiting; works fully offline; Docker-ready.
+- **Source**: https://github.com/AbazarAdam/CyberThreatX
 
 ### **ReconMaster (Advanced Reconnaissance Framework)**
 - Developed modular automated reconnaissance framework.

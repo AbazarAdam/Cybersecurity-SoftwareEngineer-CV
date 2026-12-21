@@ -2,126 +2,220 @@
 
 import {
   AcademicCapIcon,
-  EyeIcon,
-  BugAntIcon,
-  CloudIcon,
-  CodeBracketIcon,
+  ArrowDownIcon,
+  BriefcaseIcon,
   CommandLineIcon,
-  ComputerDesktopIcon,
   CpuChipIcon,
   EnvelopeIcon,
+  EyeIcon,
   PhoneIcon,
+  RocketLaunchIcon,
   ShieldCheckIcon,
   SparklesIcon,
   TrophyIcon,
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { GithubIcon, LinkedinIcon } from "./components/BrandIcons";
+import CertificatesCarousel from "./components/CertificatesCarousel";
+import CopyEmailButton from "./components/CopyEmailButton";
 import CyberBackground from "./components/CyberBackground";
 import EarthPlanet from "./components/EarthPlanet";
+import FeaturedProject from "./components/FeaturedProject";
 import Navbar from "./components/Navbar";
 import ScrollProgress from "./components/ScrollProgress";
-import SectionReveal from "./components/SectionReveal";
 import ScrollToTop from "./components/ScrollToTop";
-import CertificatesCarousel from "./components/CertificatesCarousel";
+import SectionReveal from "./components/SectionReveal";
+import { badges, copy, projectRepos, site, type Lang } from "./data/content";
 
-import { badges, certifications, copy } from "./data/content";
+function SectionHeading({
+  icon,
+  title,
+  intro,
+  isArabic,
+}: {
+  icon: ReactNode;
+  title: string;
+  intro?: string;
+  isArabic: boolean;
+}) {
+  return (
+    <div className={cn("text-center", isArabic ? "lg:text-right" : "lg:text-left")}>
+      <div
+        className={cn(
+          "flex items-center justify-center gap-2.5 text-neon-blue sm:gap-3",
+          isArabic ? "lg:justify-start" : "lg:justify-start"
+        )}
+      >
+        <span className="shrink-0">{icon}</span>
+        <h2 className={cn("section-title min-w-0", isArabic && "tracking-normal")}>{title}</h2>
+      </div>
+      {intro && (
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-foreground-secondary sm:text-base lg:mx-0">
+          {intro}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function CardLabel({ children, isArabic }: { children: ReactNode; isArabic: boolean }) {
+  return (
+    <p
+      className={cn(
+        "font-display text-xs font-bold uppercase text-neon-blue sm:text-sm",
+        isArabic ? "tracking-normal" : "tracking-[0.15em] sm:tracking-[0.2em]"
+      )}
+    >
+      {children}
+    </p>
+  );
+}
+
 export default function Home() {
-  const [lang, setLang] = useState<"en" | "ar">("en");
+  const [lang, setLang] = useState<Lang>("en");
   const isArabic = lang === "ar";
   const t = copy[lang];
-  const sectionTitleClass = `section-title ${isArabic ? "tracking-normal" : ""
-    }`;
+  const start = isArabic ? "lg:text-right" : "lg:text-left";
+  const startJustify = "lg:justify-start";
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isArabic ? "rtl" : "ltr";
+  }, [lang, isArabic]);
 
   return (
     <div
       id="top"
       dir={isArabic ? "rtl" : "ltr"}
-      className={`min-h-screen overflow-x-hidden ${isArabic ? "text-right font-arabic" : "text-left"}`}
+      className={cn("min-h-screen overflow-x-hidden", isArabic ? "text-right font-arabic" : "text-left")}
     >
+      <a href="#about" className="skip-link">
+        {isArabic ? "تخطي إلى المحتوى" : "Skip to content"}
+      </a>
       <CyberBackground />
       <ScrollProgress />
       <Navbar
         links={t.navLinks}
         languageLabel={isArabic ? "EN" : "AR"}
         onLanguageToggle={() => setLang(isArabic ? "en" : "ar")}
+        cvLabel={t.nav.cv}
+        cvHref={site.cv}
+        menuLabel={t.nav.menu}
       />
       <ScrollToTop />
 
       <main className="relative overflow-x-hidden">
-        {/* Hero Section */}
-        <section className="relative w-full max-w-[100vw] overflow-hidden pb-10 pt-24 sm:pb-12 sm:pt-28">
+        {/* ───────────── Hero ───────────── */}
+        <section className="relative w-full max-w-[100vw] overflow-hidden pb-8 pt-24 sm:pb-10 sm:pt-32">
           <EarthPlanet />
-          <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 relative z-10">
-            <SectionReveal className={`space-y-3 sm:space-y-6 text-center ${isArabic ? "lg:text-right" : "lg:text-left"} items-center ${isArabic ? "lg:items-end" : "lg:items-start"} flex flex-col w-full`}>
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+            <SectionReveal
+              className={cn(
+                "flex w-full flex-col items-center space-y-4 text-center sm:space-y-6",
+                isArabic ? "lg:items-start lg:text-right" : "lg:items-start lg:text-left"
+              )}
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1.5 text-[11px] font-semibold text-success sm:text-xs">
+                <span className="pulse-dot" aria-hidden="true" />
+                {t.status}
+              </span>
+
               <p
-                className={`text-[10px] sm:text-xs font-bold uppercase text-neon-blue w-full break-words ${isArabic ? "tracking-normal" : "tracking-wider sm:tracking-[0.5em]"
-                  }`}
+                className={cn(
+                  "w-full break-words text-[10px] font-bold uppercase text-neon-blue sm:text-xs",
+                  isArabic ? "tracking-normal" : "tracking-wider sm:tracking-[0.4em]"
+                )}
               >
                 {t.hero.kicker}
               </p>
-              <div className="space-y-2 sm:space-y-3 w-full">
-                <h1 className="font-display text-2xl font-black leading-tight text-foreground sm:text-4xl md:text-5xl">
+
+              <div className="w-full space-y-2 sm:space-y-3">
+                <h1 className="gradient-text font-display text-3xl font-black leading-tight sm:text-5xl md:text-6xl">
                   {isArabic ? "اباذر ادم" : "Abazar Adam"}
                 </h1>
-                <p className="text-sm font-semibold text-neon-blue sm:text-lg">{t.hero.title}</p>
+                <p className="text-base font-semibold text-neon-blue sm:text-xl">{t.hero.title}</p>
               </div>
-              <p className="relative z-10 w-full max-w-[calc(100vw-2.5rem)] break-words text-sm sm:text-base text-foreground leading-relaxed sm:text-lg px-1">
+
+              <p className="w-full max-w-xl text-sm leading-relaxed text-foreground-secondary sm:text-lg">
                 {t.hero.summary}
               </p>
-              <div className="max-w-full overflow-hidden text-[10px] sm:text-sm w-full">
+
+              <div className="w-full max-w-full overflow-hidden text-[11px] text-foreground sm:text-sm">
                 <span
-                  className={`typewriter ${isArabic ? "typewriter-rtl" : ""} inline-block max-w-full break-words whitespace-pre-wrap`}
+                  className={cn(
+                    "typewriter inline-block max-w-full whitespace-pre-wrap break-words",
+                    isArabic && "typewriter-rtl"
+                  )}
                 >
                   {t.hero.typewriter}
                 </span>
               </div>
-              <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4 w-full justify-center lg:justify-start">
-                <a
-                  className="btn-primary inline-flex items-center justify-center gap-2 text-xs sm:text-sm w-auto min-w-[120px] px-6"
-                  href="/certificates/MyCV-Abazar.pdf?v=2026"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  <EyeIcon className="h-4 w-4" />
-                  {isArabic ? "عرض السيرة الذاتية" : "View CV"}
-                </a>
-                <a
-                  className="btn-secondary inline-flex items-center justify-center gap-2 text-xs sm:text-sm w-auto min-w-[120px] px-6"
-                  href="#contact"
-                >
-                  <EnvelopeIcon className="h-4 w-4" />
-                  {t.hero.ctaContact}
-                </a>
-              </div>
-              <div className="flex flex-col items-center gap-3 text-xs text-foreground-secondary sm:flex-row sm:flex-wrap sm:gap-4 sm:text-sm w-full justify-center lg:justify-start">
-                <a href="mailto:abazeradamwork@gmail.com" className="inline-flex items-center gap-2 rounded-full border border-neon-blue/20 bg-glass px-3 py-2 backdrop-blur-sm sm:px-4 hover:bg-neon-blue/10 transition-colors">
-                  <EnvelopeIcon className="h-4 w-4 text-neon-blue" />
-                  abazeradamwork@gmail.com
-                </a>
-                <span className="inline-flex items-center gap-2 rounded-full border border-neon-blue/20 bg-glass px-3 py-2 backdrop-blur-sm sm:px-4">
-                  <PhoneIcon className="h-4 w-4 text-neon-blue" />
-                  <span dir="ltr">+60 17-580 3025</span>
-                </span>
+
+              <div
+                className={cn(
+                  "flex w-full flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center",
+                  startJustify
+                )}
+              >
+                <div className="flex w-full max-w-xs gap-3 sm:w-auto sm:max-w-none">
+                  <a
+                    className="btn-primary inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap !px-4 text-xs sm:min-w-[130px] sm:flex-none sm:!px-6 sm:text-sm"
+                    href={site.cv}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <EyeIcon className="h-4 w-4" />
+                    {t.hero.ctaCv}
+                  </a>
+                  <a
+                    className="btn-secondary inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap !px-4 text-xs sm:min-w-[130px] sm:flex-none sm:!px-6 sm:text-sm"
+                    href="#contact"
+                  >
+                    <EnvelopeIcon className="h-4 w-4" />
+                    {t.hero.ctaContact}
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <a
+                    className="btn-ghost !p-2.5 sm:!p-3"
+                    href={site.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                  >
+                    <GithubIcon className="h-5 w-5" />
+                  </a>
+                  <a
+                    className="btn-ghost !p-2.5 sm:!p-3"
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                  >
+                    <LinkedinIcon className="h-5 w-5" />
+                  </a>
+                </div>
               </div>
             </SectionReveal>
 
-            <SectionReveal className="glass-card float-slow self-center lg:self-start rounded-2xl border border-neon-blue/20 p-5 sm:rounded-3xl sm:p-6 w-full max-w-sm lg:max-w-none">
-              <div className={`flex items-center gap-3 text-neon-blue justify-center ${isArabic ? "lg:justify-start" : "lg:justify-start"}`}>
+            <SectionReveal className="glass-card float-slow w-full max-w-sm self-center rounded-2xl border border-neon-blue/20 p-5 sm:rounded-3xl sm:p-6 lg:max-w-none lg:self-start">
+              <div className={cn("flex items-center justify-center gap-3 text-neon-blue", startJustify)}>
                 <CpuChipIcon className="h-5 w-5" />
-                <p
-                  className={`font-display text-xs font-bold uppercase sm:text-sm ${isArabic ? "tracking-normal" : "tracking-[0.15em] sm:tracking-[0.2em]"
-                    }`}
-                >
-                  {t.profile.title}
-                </p>
+                <CardLabel isArabic={isArabic}>{t.profile.title}</CardLabel>
               </div>
-              <div className={`mt-5 space-y-3 text-xs text-foreground-secondary sm:mt-6 sm:space-y-4 sm:text-sm text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
+              <div
+                className={cn(
+                  "mt-5 space-y-3 text-center text-xs leading-relaxed text-foreground-secondary sm:mt-6 sm:space-y-4 sm:text-sm",
+                  start
+                )}
+              >
                 {t.profile.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <div className={`mt-5 flex flex-wrap gap-2 sm:mt-6 justify-center ${isArabic ? "lg:justify-start" : "lg:justify-start"}`}>
+              <div className={cn("mt-5 flex flex-wrap justify-center gap-2 sm:mt-6", startJustify)}>
                 {t.profile.tags.map((tag) => (
                   <span key={tag} className="tag">
                     {tag}
@@ -130,28 +224,55 @@ export default function Home() {
               </div>
             </SectionReveal>
           </div>
+
+          {/* Stats strip */}
+          <SectionReveal className="relative z-10 mx-auto mt-10 w-full max-w-6xl px-4 sm:px-6" delay={0.1}>
+            <dl className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+              {t.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="glass-card rounded-xl px-4 py-4 text-center sm:rounded-2xl sm:py-5"
+                >
+                  <dt className="order-2 mt-1 text-[11px] font-medium text-foreground-secondary sm:text-xs">
+                    {stat.label}
+                  </dt>
+                  <dd className="font-display text-2xl font-black text-neon-blue sm:text-3xl">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <a
+              href="#about"
+              aria-label="Scroll to about"
+              className="mx-auto mt-6 hidden h-9 w-9 items-center justify-center rounded-full border border-neon-blue/30 text-neon-blue transition-colors hover:bg-neon-blue/10 sm:flex"
+            >
+              <ArrowDownIcon className="h-4 w-4" />
+            </a>
+          </SectionReveal>
         </section>
 
-        {/* About Section */}
-        <section id="about" className="py-10 sm:py-12">
+        {/* ───────────── About ───────────── */}
+        <section id="about" className="py-10 sm:py-14">
           <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center justify-center gap-3 text-neon-blue lg:justify-start">
-              <SparklesIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.about.title}</p>
-            </div>
-            <div className={`mt-5 grid gap-6 sm:mt-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8 text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
+            <SectionHeading
+              icon={<SparklesIcon className="h-6 w-6" />}
+              title={t.about.title}
+              isArabic={isArabic}
+            />
+            <div
+              className={cn(
+                "mt-6 grid gap-6 text-center lg:grid-cols-[1.2fr_0.8fr] lg:gap-8",
+                start
+              )}
+            >
               <p className="text-sm leading-relaxed text-foreground-secondary sm:text-base">
                 {t.about.body}
               </p>
-              <div className={`glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6 text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
-                <p
-                  className={`font-display text-xs font-bold uppercase text-neon-blue sm:text-sm ${isArabic ? "tracking-normal" : "tracking-[0.15em] sm:tracking-[0.2em]"
-                    }`}
-                >
-                  {t.about.focusLabel}
-                </p>
-                <div className="mt-3 flex flex-wrap justify-center gap-2 sm:mt-4 lg:justify-start">
-                  {t.focusAreas.map((focus) => (
+              <div className="glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6">
+                <CardLabel isArabic={isArabic}>{t.about.focusLabel}</CardLabel>
+                <div className={cn("mt-4 flex flex-wrap justify-center gap-2", startJustify)}>
+                  {t.about.focusAreas.map((focus) => (
                     <span key={focus} className="tag">
                       {focus}
                     </span>
@@ -162,122 +283,157 @@ export default function Home() {
           </SectionReveal>
         </section>
 
-        {/* Badges Section */}
-        <section id="badges" className="py-10 sm:py-12">
+        {/* ───────────── Experience ───────────── */}
+        <section id="experience" className="py-10 sm:py-14">
           <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center justify-center gap-3 text-neon-blue lg:justify-start">
-              <TrophyIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.badges.title}</p>
-            </div>
-            <p className={`mt-3 max-w-3xl text-xs text-foreground-secondary sm:mt-4 sm:text-sm text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
-              {t.badges.description}
-            </p>
-
-            {/* Badges Gallery */}
-            <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-              {badges.map((badge) => (
-                <div
-                  key={badge.title}
-                  className="glass-card rounded-xl p-4 sm:p-6 flex flex-col items-center justify-center group badge-item"
-                >
-                  <div className="relative w-20 h-20 sm:w-28 sm:h-28">
-                    <Image
-                      src={badge.image}
-                      alt={badge.title}
-                      fill
-                      className="object-contain"
-                    />
+            <SectionHeading
+              icon={<BriefcaseIcon className="h-6 w-6" />}
+              title={t.experience.title}
+              intro={t.experience.intro}
+              isArabic={isArabic}
+            />
+            <ol className="timeline mt-8 space-y-6">
+              {t.experience.items.map((exp) => (
+                <li key={`${exp.company}-${exp.role}`} className="relative ps-10 sm:ps-12">
+                  <span className="timeline-dot" aria-hidden="true" />
+                  <div className="glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-display text-base font-bold text-foreground sm:text-lg">
+                          {exp.role}
+                        </h3>
+                        <p className="mt-1 text-sm font-semibold text-neon-blue">{exp.company}</p>
+                      </div>
+                      <span className="tag tag-mono">{exp.period}</span>
+                    </div>
+                    <p className="mt-3 text-sm text-foreground-secondary">{exp.summary}</p>
+                    <ul className="mt-4 space-y-2 text-xs leading-relaxed text-foreground-secondary sm:text-sm">
+                      {exp.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-3">
+                          <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neon-blue" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {exp.tags.map((tag) => (
+                        <span key={tag} className="tag tag-mono">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <p className="mt-3 text-[10px] sm:text-xs text-center font-medium text-foreground-secondary group-hover:text-neon-blue transition-colors">
-                    {badge.title}
-                  </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </SectionReveal>
         </section>
 
-        {/* Education Section */}
-        <section id="education" className="py-10 sm:py-12">
-          <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center justify-center gap-3 text-neon-blue lg:justify-start">
-              <AcademicCapIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.education.title}</p>
-            </div>
-            <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-              <div className={`glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6 text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
-                <h3 className="font-display text-base font-bold text-foreground sm:text-xl">
-                  {t.education.degree}
-                </h3>
-                <p className="mt-2 text-xs text-foreground-secondary sm:text-sm">
-                  {t.education.school}
-                </p>
-                <p className="mt-3 text-xs font-semibold text-neon-blue sm:mt-4 sm:text-sm">
-                  {t.education.award}
-                  <span className="mt-3 block text-xs text-foreground-secondary sm:text-sm">
-                    {t.education.coursework.join(" • ")}
-                  </span>
-                </p>
+        {/* ───────────── Projects ───────────── */}
+        <section id="projects" className="py-10 sm:py-14">
+          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+            <SectionReveal>
+              <SectionHeading
+                icon={<RocketLaunchIcon className="h-6 w-6" />}
+                title={t.projects.title}
+                intro={t.projects.intro}
+                isArabic={isArabic}
+              />
+            </SectionReveal>
+
+            <SectionReveal className="mt-8">
+              <FeaturedProject t={t.projects} isArabic={isArabic} />
+            </SectionReveal>
+
+            <SectionReveal className="mt-10">
+              <p
+                className={cn(
+                  "text-center font-display text-sm font-bold uppercase tracking-[0.18em] text-foreground-secondary",
+                  start
+                )}
+              >
+                {t.projects.moreTitle}
+              </p>
+              <div className="mt-5 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {t.projects.items.map((project) => (
+                  <article
+                    key={project.name}
+                    className="glass-card flex h-full flex-col rounded-xl p-5 hover:-translate-y-1 sm:rounded-2xl sm:p-6"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-display text-sm font-bold text-foreground sm:text-base">
+                        {project.name}
+                      </h3>
+                      <span className="tag tag-mono flex-shrink-0">{project.period}</span>
+                    </div>
+                    {project.summary && (
+                      <p className="mt-2 text-xs text-foreground-secondary sm:text-sm">
+                        {project.summary}
+                      </p>
+                    )}
+                    <ul className="mt-3 flex-1 space-y-1.5 text-xs text-foreground-secondary">
+                      {project.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neon-blue" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="tag tag-mono">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
               </div>
-              <div className={`glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6 text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
-                <p
-                  className={`font-display text-xs font-bold uppercase text-neon-blue sm:text-sm ${isArabic ? "tracking-normal" : "tracking-[0.15em] sm:tracking-[0.2em]"
-                    }`}
+              <div className={cn("mt-6 flex justify-center", startJustify)}>
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost text-sm"
                 >
-                  {t.education.focusLabel}
-                </p>
-                <div className="mt-3 flex flex-wrap justify-center gap-2 sm:mt-4 lg:justify-start">
-                  {t.focusAreas.map((focus) => (
-                    <span key={focus} className="tag">
-                      {focus}
-                    </span>
-                  ))}
-                </div>
+                  <GithubIcon className="h-4 w-4" />
+                  {t.projects.moreOnGithub}
+                </a>
               </div>
-            </div>
-          </SectionReveal>
+            </SectionReveal>
+          </div>
         </section>
 
-        {/* Certifications Section */}
-        <section id="certifications" className="py-10 sm:py-12">
+        {/* ───────────── Skills ───────────── */}
+        <section id="skills" className="py-10 sm:py-14">
           <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center justify-center gap-3 text-neon-blue lg:justify-start">
-              <ShieldCheckIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.certifications.title}</p>
-            </div>
-            <p className={`mt-3 max-w-3xl text-xs text-foreground-secondary sm:mt-4 sm:text-sm text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
-              {t.certifications.description}
-            </p>
-            <div className="mt-8" dir="ltr">
-              <CertificatesCarousel />
-            </div>
-          </SectionReveal>
-        </section>
-
-
-
-        {/* Skills Section */}
-        <section id="skills" className="py-10 sm:py-12">
-          <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center justify-center gap-3 text-neon-blue lg:justify-start">
-              <CpuChipIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.skills.title}</p>
-            </div>
-            <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2">
-              {t.skills.groups.map((group) => {
+            <SectionHeading
+              icon={<CpuChipIcon className="h-6 w-6" />}
+              title={t.skills.title}
+              intro={t.skills.intro}
+              isArabic={isArabic}
+            />
+            <div className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-2">
+              {t.skills.groups.map((group, index) => {
                 const Icon = group.icon;
+                const wide = group.featured || index === t.skills.groups.length - 1;
                 return (
                   <div
                     key={group.title}
-                    className={`glass-card rounded-xl p-5 transition-all hover:-translate-y-1 hover:border-neon-blue/40 sm:rounded-2xl sm:p-6 text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}
+                    className={cn(
+                      "glass-card rounded-xl p-5 text-center hover:-translate-y-1 hover:border-neon-blue/40 sm:rounded-2xl sm:p-6",
+                      start,
+                      wide && "md:col-span-2",
+                      group.featured && "border-neon-blue/40 ring-1 ring-neon-blue/20"
+                    )}
                   >
-                    <div className={`flex items-center gap-3 text-neon-blue justify-center ${isArabic ? "lg:justify-start" : "lg:justify-start"}`}>
+                    <div className={cn("flex items-center justify-center gap-3 text-neon-blue", startJustify)}>
                       <Icon className="h-5 w-5" />
                       <h3 className="font-display text-sm font-bold text-foreground sm:text-base">
                         {group.title}
                       </h3>
                     </div>
-                    <div className={`mt-3 flex flex-wrap gap-2 sm:mt-4 justify-center ${isArabic ? "lg:justify-start" : "lg:justify-start"}`}>
+                    <div className={cn("mt-4 flex flex-wrap justify-center gap-2", startJustify)}>
                       {group.skills.map((skill) => (
                         <span key={skill} className="tag">
                           {skill}
@@ -291,77 +447,32 @@ export default function Home() {
           </SectionReveal>
         </section>
 
-        {/* Experience Section */}
-        <section id="experience" className="py-10 sm:py-12">
+        {/* ───────────── Education ───────────── */}
+        <section id="education" className="py-10 sm:py-14">
           <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center justify-center gap-3 text-neon-blue lg:justify-start">
-              <CommandLineIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.experience.title}</p>
-            </div>
-            <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {t.experience.items.map((exp) => (
-                <div
-                  key={exp.title}
-                  className="glass-card flex h-full flex-col rounded-xl p-5 transition-all hover:-translate-y-1 hover:border-neon-blue/40 sm:rounded-2xl sm:p-6"
-                >
-                  <h3 className="font-display text-sm font-bold text-foreground sm:text-lg">
-                    {exp.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-foreground-secondary sm:mt-3 sm:text-sm">
-                    {exp.description}
-                  </p>
-                  <div className="mt-3 flex flex-col gap-1.5 text-xs text-foreground-secondary sm:mt-4 sm:gap-2">
-                    {exp.highlights.map((highlight) => (
-                      <span key={highlight} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neon-blue" />
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </SectionReveal>
-        </section>
-
-        {/* Languages Section */}
-        <section id="languages" className="py-10 sm:py-12">
-          <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center justify-center gap-3 text-neon-blue lg:justify-start">
-              <SparklesIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.languages.title}</p>
-            </div>
-            <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6">
-                <p
-                  className={`font-display text-xs font-bold uppercase text-neon-blue sm:text-sm ${isArabic ? "tracking-normal" : "tracking-[0.15em] sm:tracking-[0.2em]"
-                    }`}
-                >
-                  {t.languages.languagesLabel}
+            <SectionHeading
+              icon={<AcademicCapIcon className="h-6 w-6" />}
+              title={t.education.title}
+              isArabic={isArabic}
+            />
+            <div className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+              <div className={cn("glass-card rounded-xl p-5 text-center sm:rounded-2xl sm:p-6", start)}>
+                <span className="tag tag-mono">{t.education.period}</span>
+                <h3 className="mt-3 font-display text-base font-bold text-foreground sm:text-xl">
+                  {t.education.degree}
+                </h3>
+                <p className="mt-2 text-sm text-foreground-secondary">{t.education.school}</p>
+                <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-neon-blue/25 bg-neon-blue/10 px-3 py-1.5 text-xs font-semibold text-neon-blue">
+                  <TrophyIcon className="h-4 w-4" />
+                  {t.education.award}
                 </p>
-                <div className="mt-3 space-y-2 text-xs text-foreground-secondary sm:mt-4 sm:space-y-3 sm:text-sm">
-                  {t.languages.list.map((language) => (
-                    <div
-                      key={language.label}
-                      className="flex items-center justify-between"
-                    >
-                      <span className="font-medium">{language.label}</span>
-                      <span className="text-muted">{language.level}</span>
-                    </div>
-                  ))}
-                </div>
               </div>
-              <div className="glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6">
-                <p
-                  className={`font-display text-xs font-bold uppercase text-neon-blue sm:text-sm ${isArabic ? "tracking-normal" : "tracking-[0.15em] sm:tracking-[0.2em]"
-                    }`}
-                >
-                  {t.languages.softSkillsLabel}
-                </p>
-                <div className={`mt-3 flex flex-wrap gap-2 sm:mt-4 justify-center ${isArabic ? "lg:justify-start" : "lg:justify-start"}`}>
-                  {t.languages.softSkills.map((skill) => (
-                    <span key={skill} className="tag">
-                      {skill}
+              <div className={cn("glass-card rounded-xl p-5 text-center sm:rounded-2xl sm:p-6", start)}>
+                <CardLabel isArabic={isArabic}>{t.education.focusLabel}</CardLabel>
+                <div className={cn("mt-4 flex flex-wrap justify-center gap-2", startJustify)}>
+                  {t.education.coursework.map((course) => (
+                    <span key={course} className="tag">
+                      {course}
                     </span>
                   ))}
                 </div>
@@ -370,95 +481,197 @@ export default function Home() {
           </SectionReveal>
         </section>
 
-        {/* Objective Section */}
-        <section id="objective" className="py-10 sm:py-12">
+        {/* ───────────── Certifications & Badges ───────────── */}
+        <section id="certifications" className="py-10 sm:py-14">
           <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="glass-card scan-line rounded-2xl p-6 text-center sm:rounded-3xl sm:p-8">
-              <p
-                className={`font-display text-xs font-bold uppercase text-neon-blue sm:text-sm ${isArabic ? "tracking-normal" : "tracking-[0.2em] sm:tracking-[0.3em]"
-                  }`}
-              >
-                {t.objective.title}
-              </p>
-              <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-foreground-secondary sm:mt-4 sm:text-lg">
+            <SectionHeading
+              icon={<ShieldCheckIcon className="h-6 w-6" />}
+              title={t.certifications.title}
+              intro={t.certifications.description}
+              isArabic={isArabic}
+            />
+            <div className="mt-8" dir="ltr">
+              <CertificatesCarousel viewLabel={t.certifications.view} />
+            </div>
+
+            <p
+              className={cn(
+                "mt-10 text-center font-display text-sm font-bold uppercase tracking-[0.18em] text-foreground-secondary",
+                start
+              )}
+            >
+              {t.certifications.badgesTitle}
+            </p>
+            <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-5 md:grid-cols-6">
+              {badges.map((badge) => (
+                <div
+                  key={badge.title}
+                  className="glass-card badge-item group flex flex-col items-center justify-center rounded-xl p-3 sm:p-4"
+                >
+                  <div className="relative h-16 w-16 sm:h-20 sm:w-20">
+                    <Image
+                      src={badge.image}
+                      alt={badge.title}
+                      fill
+                      sizes="80px"
+                      className="object-contain"
+                    />
+                  </div>
+                  <p className="mt-2 text-center text-[10px] font-medium text-foreground-secondary transition-colors group-hover:text-neon-blue sm:text-xs">
+                    {badge.title}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </SectionReveal>
+        </section>
+
+        {/* ───────────── Languages & Strengths ───────────── */}
+        <section id="languages" className="py-10 sm:py-14">
+          <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+            <SectionHeading
+              icon={<CommandLineIcon className="h-6 w-6" />}
+              title={t.languages.title}
+              isArabic={isArabic}
+            />
+            <div className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+              <div className="glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6">
+                <CardLabel isArabic={isArabic}>{t.languages.languagesLabel}</CardLabel>
+                <div className="mt-4 space-y-3 text-sm text-foreground-secondary">
+                  {t.languages.list.map((language) => (
+                    <div key={language.label} className="flex items-center justify-between">
+                      <span className="font-medium text-foreground">{language.label}</span>
+                      <span className="text-muted">{language.level}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6">
+                <CardLabel isArabic={isArabic}>{t.languages.softSkillsLabel}</CardLabel>
+                <div className={cn("mt-4 flex flex-wrap justify-center gap-2", startJustify)}>
+                  {t.languages.softSkills.map((skill) => (
+                    <span key={skill} className="tag">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="glass-card scan-line mt-6 rounded-2xl p-6 text-center sm:rounded-3xl sm:p-8">
+              <CardLabel isArabic={isArabic}>{t.objective.title}</CardLabel>
+              <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-foreground-secondary sm:text-lg">
                 {t.objective.text}
               </p>
             </div>
           </SectionReveal>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="py-10 pb-16 sm:py-12 sm:pb-20">
+        {/* ───────────── Contact ───────────── */}
+        <section id="contact" className="py-10 pb-16 sm:py-14 sm:pb-20">
           <SectionReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className={`flex items-center justify-center gap-3 text-neon-blue lg:justify-start`}>
-              <EnvelopeIcon className="h-6 w-6" />
-              <p className={sectionTitleClass}>{t.contact.title}</p>
-            </div>
-            <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className={`glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6 text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
+            <SectionHeading
+              icon={<EnvelopeIcon className="h-6 w-6" />}
+              title={t.contact.title}
+              isArabic={isArabic}
+            />
+            <div className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className={cn("glass-card rounded-xl p-5 text-center sm:rounded-2xl sm:p-6", start)}>
                 <p className="text-sm text-foreground-secondary sm:text-base">{t.contact.intro}</p>
-                <div className={`mt-4 space-y-2 text-xs text-foreground-secondary sm:mt-6 sm:space-y-3 sm:text-sm flex flex-col items-center ${isArabic ? "lg:items-start" : "lg:items-start"}`}>
+                <div
+                  className={cn(
+                    "mt-5 flex flex-col items-center gap-1 text-sm text-foreground-secondary",
+                    isArabic ? "lg:items-start" : "lg:items-start"
+                  )}
+                >
                   <a
-                    href="mailto:abazeradamwork@gmail.com"
+                    href={`mailto:${site.email}`}
                     className="flex items-center gap-3 rounded-lg p-2 transition-all hover:bg-neon-blue/10 hover:text-neon-blue"
                   >
                     <EnvelopeIcon className="h-5 w-5 text-neon-blue" />
-                    abazeradamwork@gmail.com
+                    {site.email}
                   </a>
                   <a
-                    href="tel:+60175803025"
+                    href={site.phoneHref}
                     className="flex items-center gap-3 rounded-lg p-2 transition-all hover:bg-neon-blue/10 hover:text-neon-blue"
                   >
                     <PhoneIcon className="h-5 w-5 text-neon-blue" />
-                    <span dir="ltr">+60 17-580 3025</span>
+                    <span dir="ltr">{site.phone}</span>
                   </a>
                   <a
-                    href="https://github.com/AbazarAdam"
+                    href={site.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 rounded-lg p-2 transition-all hover:bg-neon-blue/10 hover:text-neon-blue"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5 fill-current text-neon-blue"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    <span>github.com/AbazarAdam</span>
+                    <GithubIcon className="h-5 w-5 text-neon-blue" />
+                    <span dir="ltr">github.com/AbazarAdam</span>
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/abazaradam"
+                    href={site.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 rounded-lg p-2 transition-all hover:bg-neon-blue/10 hover:text-neon-blue"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5 fill-current text-neon-blue"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7.5 0h4.7v2.2h.1c.7-1.3 2.4-2.2 4-2.2 4.3 0 5.1 2.8 5.1 6.4V24h-5V16.5c0-1.8 0-4.1-2.5-4.1-2.5 0-2.9 1.9-2.9 3.9V24h-5V8z" />
-                    </svg>
-                    <span>linkedin.com/in/abazaradam</span>
+                    <LinkedinIcon className="h-5 w-5 text-neon-blue" />
+                    <span dir="ltr">linkedin.com/in/abazaradam</span>
                   </a>
                 </div>
+                <div className={cn("mt-5 flex flex-wrap justify-center gap-3", startJustify)}>
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="btn-primary inline-flex items-center gap-2 text-xs"
+                  >
+                    <EnvelopeIcon className="h-4 w-4" />
+                    {t.contact.email}
+                  </a>
+                  <CopyEmailButton
+                    email={site.email}
+                    label={t.contact.copy}
+                    copiedLabel={t.contact.copied}
+                  />
+                </div>
               </div>
-              <div className={`glass-card rounded-xl p-5 sm:rounded-2xl sm:p-6 text-center ${isArabic ? "lg:text-right" : "lg:text-left"}`}>
-                <p
-                  className={`font-display text-xs font-bold uppercase text-neon-blue sm:text-sm ${isArabic ? "tracking-normal" : "tracking-[0.15em] sm:tracking-[0.2em]"
-                    }`}
-                >
-                  {t.contact.focusLabel}
-                </p>
-                <p className="mt-3 text-xs text-foreground-secondary sm:mt-4 sm:text-sm">
+
+              <div className={cn("glass-card rounded-xl p-5 text-center sm:rounded-2xl sm:p-6", start)}>
+                <CardLabel isArabic={isArabic}>{t.contact.focusLabel}</CardLabel>
+                <p className="mt-4 text-sm leading-relaxed text-foreground-secondary">
                   {t.contact.currentFocus}
                 </p>
+                <div className={cn("mt-5 flex flex-col items-center gap-3", "lg:items-start")}>
+                  <a
+                    href={site.cv}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary inline-flex items-center gap-2 text-xs"
+                  >
+                    <EyeIcon className="h-4 w-4" />
+                    {t.hero.ctaCv}
+                  </a>
+                  {projectRepos.map((repo) => (
+                    <a
+                      key={repo.url}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-neon-blue hover:underline"
+                    >
+                      <GithubIcon className="h-4 w-4" />
+                      <span dir="ltr">{repo.label}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </SectionReveal>
         </section>
       </main>
+
+      <footer className="border-t border-neon-blue/10 py-6 text-center text-xs text-muted">
+        <p>
+          © {new Date().getFullYear()} {isArabic ? "اباذر ادم" : "Abazar Adam"}
+        </p>
+      </footer>
     </div>
   );
 }

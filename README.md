@@ -11,7 +11,7 @@ The platform highlights offensive and defensive security skills, hands-on lab si
 - **Dual-Language Support**: Full English and Arabic localization with RTL layout support.
 - **Cybersecurity Projects**: Detailed showcase of security initiatives, including:
     - **CyberGuardX**: AI-driven web security assessment platform with ML phishing detection and OWASP scanner.
-    - **CyberThreatX (v1.0)**: SOC-in-a-Box platform with real-time log ingestion, Sigma-based detection, and ML anomaly scoring.
+    - **CyberThreatX (v1.2)**: Flask/SQLite SOC-in-a-Box platform with real-time EVTX/JSON/CSV ingestion, 88 Sigma rules mapped to MITRE ATT&CK, alert correlation, explainable anomaly scoring, RBAC, OTX threat-intel enrichment, and Docker-ready packaging ([source](https://github.com/AbazarAdam/CyberThreatX)). The portfolio features it with dashboard and ATT&CK matrix screenshots.
     - **ReconMaster**: Advanced automated reconnaissance framework with parallel enumeration and stealth controls.
     - **EvoTech**: Security-focused tech services firm delivering secure solutions to 50+ clients.
     - **Fawrico Platform**: Cybersecurity consultancy and QA work focusing on security assessments, vulnerability analysis, and platform reliability improvements.

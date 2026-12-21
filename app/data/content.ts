@@ -1,18 +1,44 @@
 import {
-    AcademicCapIcon,
-    ArrowDownTrayIcon,
+    BeakerIcon,
     BugAntIcon,
     CloudIcon,
     CodeBracketIcon,
     CommandLineIcon,
-    ComputerDesktopIcon,
-    CpuChipIcon,
-    EnvelopeIcon,
-    PhoneIcon,
+    DevicePhoneMobileIcon,
     ShieldCheckIcon,
-    SparklesIcon,
-    TrophyIcon,
+    ViewfinderCircleIcon as RadarIcon,
 } from "@heroicons/react/24/outline";
+
+export type Lang = "en" | "ar";
+export type IconType = typeof BugAntIcon;
+
+/* ------------------------------------------------------------------ */
+/* Shared, non-translated data                                         */
+/* ------------------------------------------------------------------ */
+
+export const site = {
+    name: "Abazar Adam",
+    url: "https://www.abazaradam.me",
+    email: "abazeradamwork@gmail.com",
+    phone: "+60 17-580 3025",
+    phoneHref: "tel:+60175803025",
+    github: "https://github.com/AbazarAdam",
+    linkedin: "https://www.linkedin.com/in/abazaradam",
+    cv: "/certificates/MyCV-Abazar.pdf?v=2026",
+};
+
+export const projectRepos = [
+    { name: "CyberThreatX", url: "https://github.com/AbazarAdam/CyberThreatX", label: "github.com/AbazarAdam/CyberThreatX" },
+    { name: "ReconMaster", url: "https://github.com/AbazarAdam/ReconMaster", label: "github.com/AbazarAdam/ReconMaster" },
+    { name: "CyberGuardX", url: "https://github.com/AbazarAdam/CyberGuardX", label: "github.com/AbazarAdam/CyberGuardX" },
+];
+
+export const cyberThreatX = {
+    repo: "https://github.com/AbazarAdam/CyberThreatX",
+    repoLabel: "github.com/AbazarAdam/CyberThreatX",
+    dashboardImage: "/projects/cyberthreatx-dashboard.png",
+    matrixImage: "/projects/cyberthreatx-attack-matrix.png",
+};
 
 export const certifications = [
     {
@@ -78,101 +104,321 @@ export const certifications = [
 ];
 
 export const badges = [
-    {
-        title: "Associate Cybersecurity",
-        image: "/Badges/Associate-Cybersecurity.png",
-    },
-    {
-        title: "Ethical Hacker",
-        image: "/Badges/Ethical-Hacker.png",
-    },
-    {
-        title: "FortiGate Operator",
-        image: "/Badges/FortiGate-Operator.png",
-    },
-    {
-        title: "ISC2 Candidate",
-        image: "/Badges/ISC2-Candidate.png",
-    },
-    {
-        title: "Cyber Threat Management",
-        image: "/Badges/Cyber Threat Management.png",
-    },
-    {
-        title: "Network Defense",
-        image: "/Badges/Network Defense.png",
-    },
+    { title: "Associate Cybersecurity", image: "/Badges/Associate-Cybersecurity.png" },
+    { title: "Ethical Hacker", image: "/Badges/Ethical-Hacker.png" },
+    { title: "FortiGate Operator", image: "/Badges/FortiGate-Operator.png" },
+    { title: "ISC2 Candidate", image: "/Badges/ISC2-Candidate.png" },
+    { title: "Cyber Threat Management", image: "/Badges/Cyber Threat Management.png" },
+    { title: "Network Defense", image: "/Badges/Network Defense.png" },
 ];
 
-export const copy = {
+/* ------------------------------------------------------------------ */
+/* Translated copy                                                     */
+/* ------------------------------------------------------------------ */
+
+export type ExperienceItem = {
+    role: string;
+    company: string;
+    period: string;
+    summary: string;
+    highlights: readonly string[];
+    tags: readonly string[];
+};
+
+export type ProjectItem = {
+    name: string;
+    period: string;
+    summary?: string;
+    highlights: readonly string[];
+    tags: readonly string[];
+};
+
+export type SkillGroup = {
+    title: string;
+    icon: IconType;
+    featured?: boolean;
+    skills: readonly string[];
+};
+
+export type Copy = {
+    navLinks: readonly { label: string; href: string }[];
+    nav: { cv: string; menu: string };
+    status: string;
+    hero: {
+        kicker: string;
+        title: string;
+        summary: string;
+        typewriter: string;
+        ctaCv: string;
+        ctaContact: string;
+    };
+    stats: readonly { value: string; label: string }[];
+    profile: { title: string; paragraphs: readonly string[]; tags: readonly string[] };
+    about: { title: string; body: string; focusLabel: string; focusAreas: readonly string[] };
+    experience: { title: string; intro: string; items: readonly ExperienceItem[] };
+    projects: {
+        title: string;
+        intro: string;
+        featured: string;
+        version: string;
+        name: string;
+        period: string;
+        highlights: readonly string[];
+        tags: readonly string[];
+        metrics: readonly { value: string; label: string }[];
+        viewRepo: string;
+        tabs: { dashboard: string; matrix: string };
+        screenshotAlt: { dashboard: string; matrix: string };
+        caption: string;
+        openFull: string;
+        moreTitle: string;
+        items: readonly ProjectItem[];
+        moreOnGithub: string;
+    };
+    skills: { title: string; intro: string; groups: readonly SkillGroup[] };
+    education: {
+        title: string;
+        degree: string;
+        school: string;
+        period: string;
+        award: string;
+        focusLabel: string;
+        coursework: readonly string[];
+    };
+    certifications: { title: string; description: string; view: string; badgesTitle: string };
+    languages: {
+        title: string;
+        languagesLabel: string;
+        softSkillsLabel: string;
+        list: readonly { label: string; level: string }[];
+        softSkills: readonly string[];
+    };
+    objective: { title: string; text: string };
+    contact: {
+        title: string;
+        intro: string;
+        focusLabel: string;
+        currentFocus: string;
+        email: string;
+        phone: string;
+        copy: string;
+        copied: string;
+    };
+    backToTop: string;
+};
+
+export const copy: Record<Lang, Copy> = {
     en: {
         navLinks: [
             { label: "About", href: "#about" },
+            { label: "Experience", href: "#experience" },
+            { label: "Projects", href: "#projects" },
+            { label: "Skills", href: "#skills" },
             { label: "Education", href: "#education" },
             { label: "Certifications", href: "#certifications" },
-            { label: "Badges", href: "#badges" },
-            { label: "Skills", href: "#skills" },
-            { label: "Experience", href: "#experience" },
-            { label: "Languages", href: "#languages" },
             { label: "Contact", href: "#contact" },
         ],
+        nav: { cv: "View CV", menu: "Open menu" },
+        status: "Open to software & security engineering opportunities",
         hero: {
             kicker: "Software Engineering & Cybersecurity Portfolio",
             title: "Software Engineer & Cybersecurity Engineer",
             summary:
-                "Building full-stack and mobile applications while applying offensive security, vulnerability assessment, and secure engineering practices.",
-            typewriter:
-                "Analyzing threats. Fortifying networks. Securing the future.",
-            ctaDownload: "Download CV",
+                "I build secure full-stack and mobile applications and detection tooling, from Spring Boot banking APIs to a Sigma-based SOC platform. Cybersecurity student at Multimedia University and founder of EvoTech, serving 50+ clients.",
+            typewriter: "Analyzing threats. Fortifying networks. Securing the future.",
+            ctaCv: "View CV",
             ctaContact: "Contact Me",
         },
+        stats: [
+            { value: "50+", label: "Clients served at EvoTech" },
+            { value: "88", label: "Sigma rules in CyberThreatX" },
+            { value: String(certifications.length), label: "Certificates & credentials" },
+            { value: "2025", label: "Dean's List Award" },
+        ],
         profile: {
             title: "Profile Snapshot",
             paragraphs: [
-                "Aspiring Cybersecurity Engineer and Software Engineer with hands-on experience in penetration testing, vulnerability assessment, and security operations.",
-                "Founder of EvoTech, delivering secure technology solutions and leading client security initiatives for 50+ clients.",
-                "Experienced in full-stack, mobile, and secure software development across academic and professional projects.",
+                "Software and cybersecurity engineer with hands-on experience in full-stack and mobile development, application security, and AI-assisted tools.",
+                "Founder of EvoTech, delivering software solutions and technical services to 50+ clients.",
+                "Builder of CyberThreatX, an offline-capable SOC platform with 88 Sigma rules mapped to MITRE ATT&CK.",
             ],
-            tags: ["Full-Stack Development", "Mobile Development", "Red Team", "Vulnerability Assessment", "Cloud Security"],
+            tags: ["Spring Boot", "React", "Application Security", "Detection Engineering", "Penetration Testing"],
         },
         about: {
             title: "About Me",
             body:
-                "I am a Cybersecurity Engineering student and security practitioner passionate about offensive security and defensive architecture. My journey involves rigorous lab simulations in Kali Linux, practical web vulnerability analysis, and delivering security-first IT solutions through EvoTech. I aim to leverage my technical foundation in network security, OSINT, and automation to protect organizational assets as a Cybersecurity Engineer or Software Engineer.",
+                "I'm a Cybersecurity student and software engineer who enjoys building systems that are secure by design. During my internship at Penril Datability I shipped a full-stack banking application, a React Native client and contributed to an AI-assisted log analysis tool, then hardened them through authorized penetration testing. Outside of work I build detection tooling such as CyberThreatX, and I run EvoTech, where I have delivered software and IT services to 50+ clients.",
             focusLabel: "Core Competencies",
-        },
-        education: {
-            title: "Education",
-            degree: "B.Comp.Sc. (Hons.) in Cybersecurity",
-            school: "Multimedia University (MMU), Malaysia | 2023 – 2027",
-            award: "Dean's List Award – 2025",
-            focusLabel: "Relevant Coursework",
-            coursework: [
-                "Ethical Hacking and Penetration Testing",
-                "Cybersecurity Fundamentals",
-                "Network Security",
-                "Cryptography and Data Security",
-                "Software Engineering Fundamentals",
-                "Object-Oriented Programming and Data Structures",
-                "Algorithm Design and Analysis",
-                "Database Fundamentals",
-                "Computer Networks",
+            focusAreas: [
+                "Secure Software Engineering",
+                "Detection Engineering",
+                "Application Security",
+                "Threat Analysis",
+                "Incident Response",
             ],
         },
-        certifications: {
-            title: "Certifications",
-            description:
-                "Verified credentials demonstrating technical proficiency in cybersecurity and network defense.",
-            view: "View Certificate",
-            download: "Download",
+        experience: {
+            title: "Experience",
+            intro: "Professional roles where I built, tested and secured real systems.",
+            items: [
+                {
+                    role: "Software Engineering Intern",
+                    company: "Penril Datability (M) Sdn Bhd",
+                    period: "2026",
+                    summary:
+                        "Built full-stack banking applications, mobile experiences and an AI-assisted log analysis tool while applying secure engineering practices.",
+                    highlights: [
+                        "Built a full-stack banking application using Spring Boot, React, and MySQL with REST APIs, JWT authentication, RBAC, account management, and transactional transfers.",
+                        "Developed a React Native mobile application integrated with the backend API, including authentication, account views, transaction history, transfers, and profile features.",
+                        "Conducted authorized penetration testing and security hardening for access control, unsafe file handling, security misconfigurations, and dependency vulnerabilities.",
+                        "Contributed to an internal AI-assisted log analysis tool across log processing, frontend/backend integration, AI analysis features, and application testing.",
+                        "Implemented service-layer unit tests using JUnit and Mockito and improved error handling, configuration, and technical documentation.",
+                    ],
+                    tags: ["Spring Boot", "React", "React Native", "MySQL", "JWT", "RBAC", "JUnit", "Mockito"],
+                },
+                {
+                    role: "Cybersecurity Consultant & QA",
+                    company: "Fawrico Platform",
+                    period: "2026",
+                    summary:
+                        "Security assessments and quality assurance on platform features.",
+                    highlights: [
+                        "Performed security assessments, vulnerability analysis, quality assurance, and platform validation.",
+                        "Identified and reported security flaws and misconfigurations.",
+                        "Collaborated with developers to improve application reliability, functionality, and security.",
+                    ],
+                    tags: ["Security Assessment", "Vulnerability Analysis", "QA"],
+                },
+                {
+                    role: "Founder & Technical Lead",
+                    company: "EvoTech",
+                    period: "2024",
+                    summary:
+                        "Delivered software solutions, websites, automation systems and IT services to 50+ clients.",
+                    highlights: [
+                        "Managed requirements, development, testing, deployment, and maintenance while leading technical decisions and client collaboration.",
+                        "Applied secure SDLC and security hardening practices to reduce vulnerability exposure.",
+                        "Led remote cross-functional technical teams and project deployments.",
+                    ],
+                    tags: ["Web Development", "Automation", "Client Delivery", "Secure SDLC"],
+                },
+            ],
         },
-        badges: {
-            title: "Badges & Achievements",
-            description: "Digital badges earned through rigorous assessments and practical exams.",
+        projects: {
+            title: "Projects",
+            intro: "Security and engineering projects I designed and built end to end.",
+            featured: "Featured project",
+            version: "v1.2",
+            name: "CyberThreatX — SOC-in-a-Box Platform",
+            period: "2026",
+            highlights: [
+                "Built a Flask/SQLite SOC platform that ingests EVTX/JSON/CSV logs in real time and evaluates 88 Sigma rules mapped to MITRE ATT&CK, with a live coverage matrix.",
+                "Designed a correlation engine that groups alerts into incidents (brute force, multi-stage attack chains, bursts) and an explainable anomaly-scoring layer.",
+                "Delivered analyst workflow: filtering, bulk triage, RBAC, audit log, OTX threat-intel enrichment, a UI-configurable log folder and duplicate-safe re-scans.",
+                "Hardened with CSRF protection and login rate limiting; works fully offline; Docker-ready.",
+            ],
+            tags: ["Flask", "SQLite", "Sigma", "MITRE ATT&CK", "EVTX", "RBAC", "OTX", "Docker"],
+            metrics: [
+                { value: "88", label: "Sigma rules" },
+                { value: "ATT&CK", label: "Mapped coverage" },
+                { value: "Offline", label: "Fully local" },
+                { value: "Docker", label: "Ready" },
+            ],
+            viewRepo: "View source on GitHub",
+            tabs: { dashboard: "Dashboard", matrix: "ATT&CK Matrix" },
+            screenshotAlt: {
+                dashboard:
+                    "CyberThreatX v1.2 dashboard showing alert totals, detections over time, severity mix, ATT&CK tactics, riskiest hosts and top detection rules",
+                matrix:
+                    "CyberThreatX v1.2 MITRE ATT&CK coverage matrix showing rule coverage and techniques observed in alerts",
+            },
+            caption: "Screenshots from CyberThreatX v1.2 analyzing sample Windows event logs.",
+            openFull: "Open full size",
+            moreTitle: "More projects",
+            items: [
+                {
+                    name: "CyberGuardX — Security Assessment Platform",
+                    period: "2026",
+                    summary:
+                        "Web-based security assessment platform simulating real-world penetration testing workflows.",
+                    highlights: [
+                        "Built an email breach detection module that cross-references compromised credential datasets.",
+                        "Implemented machine learning-based phishing URL detection.",
+                        "Designed a password strength analyzer using entropy-based risk scoring.",
+                        "Created an automated OWASP Top 10 vulnerability scanner with risk prioritization and remediation guidance.",
+                    ],
+                    tags: ["Python", "Machine Learning", "OWASP", "Reporting"],
+                },
+                {
+                    name: "ReconMaster — Reconnaissance Framework",
+                    period: "2026",
+                    summary:
+                        "Modular automated reconnaissance framework with parallel subdomain enumeration and service discovery.",
+                    highlights: [
+                        "Integrated Nmap scanning, HTTP service detection, and cloud bucket enumeration with structured reporting.",
+                        "Designed an async architecture using FastAPI, AsyncIO, and Playwright with stealth controls.",
+                        "Implemented proxy rotation and rate limiting for reliable large-scale reconnaissance.",
+                    ],
+                    tags: ["FastAPI", "AsyncIO", "Playwright", "Nmap"],
+                },
+                {
+                    name: "Security Research & Lab Simulation",
+                    period: "2025 – Present",
+                    summary: "Simulated penetration testing in controlled lab environments.",
+                    highlights: [
+                        "Network traffic analysis and anomaly detection using Wireshark.",
+                        "Vulnerability scanning and exploitation practice with the Metasploit framework.",
+                        "OSINT investigations and attack surface mapping.",
+                    ],
+                    tags: ["Kali Linux", "Wireshark", "Metasploit", "OSINT"],
+                },
+            ],
+            moreOnGithub: "More on GitHub",
         },
         skills: {
-            title: "Technical Arsenal",
+            title: "Technical Skills",
+            intro: "Engineering and security skills I use day to day.",
             groups: [
+                {
+                    title: "SOC / Detection Engineering",
+                    icon: RadarIcon,
+                    featured: true,
+                    skills: ["Sigma", "MITRE ATT&CK", "Windows Event Logs", "Alert Correlation"],
+                },
+                {
+                    title: "Software Engineering",
+                    icon: CodeBracketIcon,
+                    skills: [
+                        "Java",
+                        "Python",
+                        "C / C++",
+                        "SQL",
+                        "Bash",
+                        "Object-Oriented Programming",
+                        "SDLC",
+                        "Secure Coding",
+                    ],
+                },
+                {
+                    title: "Full-Stack & Mobile",
+                    icon: DevicePhoneMobileIcon,
+                    skills: [
+                        "Spring Boot",
+                        "React",
+                        "React Native",
+                        "FastAPI",
+                        "Flask",
+                        "REST APIs",
+                        "JWT",
+                        "RBAC",
+                        "AI Integration",
+                    ],
+                },
+                {
+                    title: "Testing & Quality",
+                    icon: BeakerIcon,
+                    skills: ["JUnit", "Mockito", "Unit Testing", "Debugging", "CI/CD Fundamentals"],
+                },
                 {
                     title: "Offensive Security",
                     icon: BugAntIcon,
@@ -210,162 +456,51 @@ export const copy = {
                     ],
                 },
                 {
-                    title: "Programming & Automation",
-                    icon: CodeBracketIcon,
-                    skills: [
-                        "Python (Security Automation)",
-                        "Bash Scripting",
-                        "C / C++",
-                        "SQL / NoSQL",
-                        "Assembly (Basic)",
-                    ],
-                },
-                {
-                    title: "Cloud & DevOps",
+                    title: "Cloud, Data & Systems",
                     icon: CloudIcon,
                     skills: [
                         "AWS Fundamentals",
-                        "Docker Containers",
-                        "Git Version Control",
-                        "CI/CD Concepts",
-                    ],
-                },
-                {
-                    title: "Operating Systems",
-                    icon: ComputerDesktopIcon,
-                    skills: ["Linux (Debian/RedHat)", "Windows Server", "Active Directory"],
-                },
-                {
-                    title: "Software Engineering",
-                    icon: CodeBracketIcon,
-                    skills: [
-                        "Java",
-                        "Python",
-                        "C / C++",
-                        "SQL",
-                        "Bash",
-                        "Object-Oriented Programming",
-                        "SDLC",
-                        "Secure Coding",
-                    ],
-                },
-                {
-                    title: "Full-Stack & Mobile",
-                    icon: ComputerDesktopIcon,
-                    skills: [
-                        "Spring Boot",
-                        "React",
-                        "React Native",
-                        "FastAPI",
-                        "Flask",
-                        "REST APIs",
-                        "JWT",
-                        "RBAC",
-                    ],
-                },
-                {
-                    title: "Testing, Cloud & Tools",
-                    icon: CloudIcon,
-                    skills: [
+                        "Docker",
+                        "Git",
+                        "Cloud Deployment",
                         "MySQL",
                         "PostgreSQL",
-                        "JUnit",
-                        "Mockito",
-                        "Unit Testing",
-                        "Debugging",
-                        "CI/CD Fundamentals",
-                        "Cloud Deployment",
-                        "AI Integration",
-                        "Git",
-                        "Docker",
-                        "Linux",
+                        "SQL / NoSQL",
+                        "Linux (Debian/RedHat)",
+                        "Windows Server",
+                        "Active Directory",
                     ],
                 },
             ],
         },
-        experience: {
-            title: "Experience & Projects",
-            items: [
-                {
-                    title: "Penril Datability (M) Sdn Bhd — Software Engineering Intern (2026)",
-                    description:
-                        "Built full-stack banking applications, mobile experiences, and an AI-assisted log analysis tool while applying secure engineering practices.",
-                    highlights: [
-                        "Built a full-stack banking application using Spring Boot, React, and MySQL with REST APIs, JWT authentication, RBAC, account management, and transactional transfers.",
-                        "Developed a React Native mobile application integrated with the backend API, including authentication, account views, transaction history, transfers, and profile features.",
-                        "Conducted authorized penetration testing and security hardening for access control, unsafe file handling, security misconfigurations, and dependency vulnerabilities.",
-                        "Contributed to an internal AI-assisted log analysis tool across log processing, frontend/backend integration, AI analysis features, and application testing.",
-                        "Implemented service-layer unit tests using JUnit and Mockito and improved error handling, configuration, and technical documentation.",
-                    ],
-                },
-                {
-                    title: "CyberGuardX — Project Lead & Developer (2026)",
-                    description:
-                        "Developed web-based security assessment platform simulating real-world penetration testing workflows.",
-                    highlights: [
-                        "Built Email Breach Detection module cross-referencing compromised credential datasets.",
-                        "Implemented Machine Learning-based Phishing URL Detection system.",
-                        "Designed Password Strength Analyzer using entropy-based risk scoring.",
-                        "Created automated OWASP Top 10 vulnerability scanner with risk prioritization and remediation guidance.",
-                        "Generated structured security reports aligned with industry best practices.",
-                    ],
-                },
-                {
-                    title: "EvoTech — Founder & Technical Lead (2024)",
-                    description:
-                        "Delivered secure web applications and IT infrastructure to 50+ clients.",
-                    highlights: [
-                        "Reduced vulnerability exposure through secure SDLC and security hardening practices.",
-                        "Detected and mitigated phishing campaigns and social engineering threats.",
-                        "Managed remote cross-functional technical teams and project deployments.",
-                    ],
-                },
-                {
-                    title: "Fawrico Platform — Cybersecurity Consultant & QA (2026)",
-                    description:
-                        "Cybersecurity Consultant & Quality Assurance — Conducted security assessments and QA on platform features.",
-                    highlights: [
-                        "Conducted security assessments and vulnerability analysis on platform features.",
-                        "Identified and reported security flaws and misconfigurations.",
-                        "Collaborated with developers to improve secure coding practices.",
-                        "Performed QA testing to ensure platform stability, functionality, and security compliance.",
-                        "Contributed to improving overall system reliability and user data protection.",
-                    ],
-                },
-                {
-                    title: "Security Research & Lab Simulation (2025 – Present)",
-                    description:
-                        "Conducted simulated penetration testing in controlled lab environments.",
-                    highlights: [
-                        "Performed network traffic analysis and anomaly detection using Wireshark.",
-                        "Executed vulnerability scanning and exploitation using Metasploit framework.",
-                        "Practiced OSINT investigations and attack surface mapping techniques.",
-                    ],
-                },
-                {
-                    title: "CyberThreatX (v1.0) — SOC-in-a-Box Platform (2026)",
-                    description:
-                        "Engineered lightweight SOC platform with real-time log ingestion, Sigma-based detection, and ML anomaly scoring.",
-                    highlights: [
-                        "Built Flask dashboard with alert triage, RBAC, correlation engine, and threat intelligence enrichment.",
-                        "Implemented Sigma-based detection pipeline with real-time log analysis and ML-driven anomaly scoring.",
-                        "Containerized the platform using Docker for scalable and production-ready deployment.",
-                    ],
-                },
-                {
-                    title: "ReconMaster — Advanced Reconnaissance Framework (2026)",
-                    description:
-                        "Developed modular automated reconnaissance framework with parallel subdomain enumeration and service discovery.",
-                    highlights: [
-                        "Integrated Nmap scanning, HTTP service detection, and cloud bucket enumeration with structured reporting.",
-                        "Designed scalable async architecture using FastAPI, Asyncio, and Playwright with stealth controls.",
-                        "Implemented proxy rotation, rate limiting, and evasion techniques for reliable large-scale reconnaissance.",
-                    ],
-                },
+        education: {
+            title: "Education",
+            degree: "B.Comp.Sc. (Hons.) in Cybersecurity",
+            school: "Multimedia University (MMU), Malaysia",
+            period: "2023 – 2027",
+            award: "Dean's List Award, 2025",
+            focusLabel: "Relevant Coursework",
+            coursework: [
+                "Ethical Hacking and Penetration Testing",
+                "Cybersecurity Fundamentals",
+                "Network Security",
+                "Cryptography and Data Security",
+                "Software Engineering Fundamentals",
+                "Object-Oriented Programming and Data Structures",
+                "Algorithm Design and Analysis",
+                "Database Fundamentals",
+                "Computer Networks",
             ],
+        },
+        certifications: {
+            title: "Certifications",
+            description:
+                "Verified credentials in cybersecurity, network defense and technology. Open any certificate to view the original.",
+            view: "View Certificate",
+            badgesTitle: "Digital Badges",
         },
         languages: {
-            title: "Languages & Soft Skills",
+            title: "Languages & Strengths",
             languagesLabel: "Languages",
             softSkillsLabel: "Professional Competencies",
             list: [
@@ -383,90 +518,231 @@ export const copy = {
         },
         objective: {
             title: "Career Objective",
-            text: "Bringing hands-on lab experience and practical security & software engineering skills to strengthen organizational defense.",
+            text: "Seeking a software engineering or security engineering role where I can build secure systems and detection tooling, backed by hands-on internship experience in full-stack, mobile and application security.",
         },
         contact: {
-            title: "Contact",
+            title: "Let's Work Together",
             intro:
-                "Open to opportunities in Cybersecurity Engineering, Softwares, and Security Research. Let's secure the future together.",
+                "Open to opportunities in Software Engineering, Cybersecurity Engineering, and Security Research. The fastest way to reach me is by email.",
             focusLabel: "Current Focus",
             currentFocus:
-                "Actively engineering CyberGuard's advanced threat heuristics, scaling CyberThreatX into a production-grade SOC platform with real-time detection, and expanding ReconMaster's offensive reconnaissance capabilities.",
+                "Actively engineering CyberGuard's advanced threat heuristics, extending CyberThreatX with more detections and integrations, and expanding ReconMaster's offensive reconnaissance capabilities.",
+            email: "Email",
+            phone: "Phone",
+            copy: "Copy email",
+            copied: "Copied!",
         },
-        focusAreas: [
-            "Network Security",
-            "Threat Analysis",
-            "Security Auditing",
-            "Incident Response",
-        ],
+        backToTop: "Back to top",
     },
+
     ar: {
         navLinks: [
             { label: "نبذة عني", href: "#about" },
+            { label: "الخبرة", href: "#experience" },
+            { label: "المشاريع", href: "#projects" },
+            { label: "المهارات", href: "#skills" },
             { label: "التعليم", href: "#education" },
             { label: "الشهادات", href: "#certifications" },
-            { label: "الشارات", href: "#badges" },
-            { label: "المهارات", href: "#skills" },
-            { label: "الخبرة", href: "#experience" },
-            { label: "اللغات", href: "#languages" },
             { label: "التواصل", href: "#contact" },
         ],
+        nav: { cv: "عرض السيرة الذاتية", menu: "فتح القائمة" },
+        status: "متاح لفرص هندسة البرمجيات والأمن السيبراني",
         hero: {
             kicker: "محفظة هندسة البرمجيات والأمن السيبراني",
             title: "مهندس برمجيات ومهندس أمن سيبراني",
             summary:
-                "أبني تطبيقات متكاملة وتطبيقات للهواتف مع تطبيق ممارسات الأمن الهجومي وتقييم الثغرات والهندسة الآمنة.",
+                "أبني تطبيقات متكاملة وتطبيقات للهواتف وأدوات كشف التهديدات، من واجهات Spring Boot المصرفية إلى منصة SOC قائمة على Sigma. طالب أمن سيبراني في جامعة الوسائط المتعددة ومؤسس EvoTech لأكثر من 50 عميلًا.",
             typewriter: "تحليل التهديدات. تحصين الشبكات. تأمين المستقبل.",
-            ctaDownload: "تحميل السيرة الذاتية",
+            ctaCv: "عرض السيرة الذاتية",
             ctaContact: "تواصل معي",
         },
+        stats: [
+            { value: "50+", label: "عميل في EvoTech" },
+            { value: "88", label: "قاعدة Sigma في CyberThreatX" },
+            { value: String(certifications.length), label: "شهادة واعتماد" },
+            { value: "2025", label: "قائمة العميد" },
+        ],
         profile: {
             title: "لمحة مهنية",
             paragraphs: [
-                "مهندس أمن سيبراني ومحلل SOC طموح بخبرة عملية في اختبار الاختراق وتقييم الثغرات والعمليات الأمنية.",
-                "مؤسس EvoTech، أقود مبادرات أمنية للعملاء وأعمل على التخفيف من مخاطر التصيد الاحتيالي الواقعية.",
-                "مؤسس EvoTech، أقدم حلولًا تقنية آمنة وأقود مشاريع لأكثر من 50 عميلًا.",
+                "مهندس برمجيات وأمن سيبراني بخبرة عملية في التطوير المتكامل وتطبيقات الهاتف وأمن التطبيقات والأدوات المدعومة بالذكاء الاصطناعي.",
+                "مؤسس EvoTech، أقدم حلولًا برمجية وخدمات تقنية لأكثر من 50 عميلًا.",
+                "مطوّر CyberThreatX، منصة SOC تعمل دون اتصال مع 88 قاعدة Sigma مرتبطة بإطار MITRE ATT&CK.",
             ],
-            tags: ["الفريق الأحمر", "محلل SOC", "تقييم الثغرات", "أمن السحابة"],
+            tags: ["Spring Boot", "React", "أمن التطبيقات", "هندسة الكشف", "اختبار الاختراق"],
         },
         about: {
             title: "نبذة عني",
             body:
-                "أنا طالب هندسة أمن سيبراني وممارس شغوف بالأمن الهجومي والهندسة الدفاعية. تتضمن رحلتي محاكاة مختبرات صارمة في Kali Linux، وتحليل عملي لثغرات الويب، وتقديم حلول تقنية تعطي الأولوية للأمن عبر EvoTech. أهدف إلى استغلال أساسي التقني في أمن الشبكات والاستخبارات مفتوحة المصدر (OSINT) والأتمتة لحماية أصول المؤسسات كمهندس أمن سيبراني أو محلل مركز عمليات أمنية (SOC).",
+                "أنا طالب أمن سيبراني ومهندس برمجيات أحب بناء أنظمة آمنة بالتصميم. خلال تدريبي في Penril Datability بنيت تطبيقًا مصرفيًا متكاملًا وتطبيق React Native وساهمت في أداة لتحليل السجلات بمساعدة الذكاء الاصطناعي، ثم عززتها عبر اختبارات اختراق مصرح بها. وخارج العمل أبني أدوات الكشف مثل CyberThreatX، وأدير EvoTech حيث قدمت حلولًا برمجية وخدمات تقنية لأكثر من 50 عميلًا.",
             focusLabel: "الكفاءات الأساسية",
-        },
-        education: {
-            title: "التعليم",
-            degree: "بكالوريوس علوم الحاسب (مع مرتبة الشرف) في الأمن السيبراني",
-            school: "جامعة الوسائط المتعددة (MMU)، ماليزيا | 2023 – 2027",
-            award: "قائمة العميد – 2025",
-            focusLabel: "المقررات ذات الصلة",
-            coursework: [
-                "القرصنة الأخلاقية واختبار الاختراق",
-                "أساسيات الأمن السيبراني",
-                "أمن الشبكات",
-                "التشفير وأمن البيانات",
-                "أساسيات هندسة البرمجيات",
-                "البرمجة كائنية التوجه وهياكل البيانات",
-                "تصميم الخوارزميات وتحليلها",
-                "أساسيات قواعد البيانات",
-                "شبكات الحاسوب",
+            focusAreas: [
+                "هندسة البرمجيات الآمنة",
+                "هندسة الكشف",
+                "أمن التطبيقات",
+                "تحليل التهديدات",
+                "الاستجابة للحوادث",
             ],
         },
-        certifications: {
-            title: "الشهادات",
-            description:
-                "اعتمادات موثقة تظهر الكفاءة التقنية في الأمن السيبراني والدفاع عن الشبكات.",
-            view: "عرض الشهادة",
-            download: "تنزيل",
+        experience: {
+            title: "الخبرة",
+            intro: "أدوار مهنية بنيت واختبرت وأمّنت فيها أنظمة حقيقية.",
+            items: [
+                {
+                    role: "متدرب هندسة برمجيات",
+                    company: "Penril Datability (M) Sdn Bhd",
+                    period: "2026",
+                    summary:
+                        "بناء تطبيقات مصرفية متكاملة وتجارب للهواتف وأداة لتحليل السجلات بمساعدة الذكاء الاصطناعي مع تطبيق ممارسات الهندسة الآمنة.",
+                    highlights: [
+                        "بناء تطبيق مصرفي متكامل باستخدام Spring Boot وReact وMySQL مع واجهات REST ومصادقة JWT والتحكم في الوصول RBAC وإدارة الحسابات والتحويلات المالية.",
+                        "تطوير تطبيق React Native متكامل مع الواجهة الخلفية، يتضمن المصادقة وعرض الحسابات وسجل المعاملات والتحويلات وميزات الملف الشخصي.",
+                        "إجراء اختبارات اختراق مصرح بها وتعزيز الأمان لمعالجة مشكلات التحكم في الوصول والتعامل غير الآمن مع الملفات وإعدادات الأمان الخاطئة وثغرات التبعيات.",
+                        "المساهمة في أداة داخلية لتحليل السجلات بمساعدة الذكاء الاصطناعي عبر معالجة السجلات وتكامل الواجهتين الأمامية والخلفية وميزات التحليل والاختبار.",
+                        "تنفيذ اختبارات وحدات لطبقة الخدمات باستخدام JUnit وMockito وتحسين معالجة الأخطاء والإعدادات والتوثيق التقني.",
+                    ],
+                    tags: ["Spring Boot", "React", "React Native", "MySQL", "JWT", "RBAC", "JUnit", "Mockito"],
+                },
+                {
+                    role: "مستشار أمن سيبراني وضمان جودة",
+                    company: "Fawrico Platform",
+                    period: "2026",
+                    summary: "تقييمات أمنية وضمان جودة لميزات المنصة.",
+                    highlights: [
+                        "إجراء تقييمات أمنية وتحليل الثغرات وضمان الجودة والتحقق من المنصة.",
+                        "تحديد الثغرات الأمنية وسوء الإعدادات والإبلاغ عنها.",
+                        "التعاون مع المطورين لتحسين موثوقية التطبيق ووظائفه وأمانه.",
+                    ],
+                    tags: ["تقييم أمني", "تحليل الثغرات", "ضمان الجودة"],
+                },
+                {
+                    role: "المؤسس والقائد التقني",
+                    company: "EvoTech",
+                    period: "2024",
+                    summary:
+                        "تقديم حلول برمجية ومواقع وأنظمة أتمتة وخدمات تقنية لأكثر من 50 عميلًا.",
+                    highlights: [
+                        "إدارة المتطلبات والتطوير والاختبار والنشر والصيانة مع قيادة القرارات التقنية والتعاون مع العملاء.",
+                        "تطبيق ممارسات SDLC الآمنة وتعزيز الأمان لتقليل التعرض للثغرات.",
+                        "قيادة فرق تقنية متعددة الوظائف عن بعد ونشر المشاريع.",
+                    ],
+                    tags: ["تطوير الويب", "الأتمتة", "تسليم المشاريع", "SDLC آمن"],
+                },
+            ],
         },
-        badges: {
-            title: "الشارات والإنجازات",
-            description: "شارات رقمية تم الحصول عليها من خلال اختبارات صارمة وتقييمات عملية.",
+        projects: {
+            title: "المشاريع",
+            intro: "مشاريع أمنية وهندسية صممتها وبنيتها من البداية إلى النهاية.",
+            featured: "المشروع المميز",
+            version: "v1.2",
+            name: "CyberThreatX — منصة SOC متكاملة",
+            period: "2026",
+            highlights: [
+                "بناء منصة SOC باستخدام Flask وSQLite تستوعب سجلات EVTX/JSON/CSV في الوقت الفعلي وتقيّم 88 قاعدة Sigma مرتبطة بإطار MITRE ATT&CK مع مصفوفة تغطية حية.",
+                "تصميم محرك ارتباط يجمع التنبيهات في حوادث (القوة الغاشمة، سلاسل الهجوم متعددة المراحل، الدفعات) وطبقة تسجيل شذوذ قابلة للتفسير.",
+                "تقديم سير عمل للمحلل: التصفية، الفرز الجماعي، RBAC، سجل التدقيق، إثراء استخبارات التهديدات عبر OTX، مجلد سجلات قابل للضبط من الواجهة وإعادة فحص آمنة من التكرار.",
+                "تعزيز الأمان بحماية CSRF وتحديد معدل تسجيل الدخول؛ يعمل دون اتصال بالكامل؛ جاهز لـ Docker.",
+            ],
+            tags: ["Flask", "SQLite", "Sigma", "MITRE ATT&CK", "EVTX", "RBAC", "OTX", "Docker"],
+            metrics: [
+                { value: "88", label: "قاعدة Sigma" },
+                { value: "ATT&CK", label: "تغطية مرتبطة" },
+                { value: "دون اتصال", label: "محلي بالكامل" },
+                { value: "Docker", label: "جاهز" },
+            ],
+            viewRepo: "عرض الشيفرة على GitHub",
+            tabs: { dashboard: "لوحة المعلومات", matrix: "مصفوفة ATT&CK" },
+            screenshotAlt: {
+                dashboard:
+                    "لوحة معلومات CyberThreatX v1.2 تعرض إجمالي التنبيهات والكشف عبر الزمن وتوزيع الخطورة وتكتيكات ATT&CK وأخطر الأجهزة وأهم قواعد الكشف",
+                matrix:
+                    "مصفوفة تغطية MITRE ATT&CK في CyberThreatX v1.2 تعرض تغطية القواعد والتقنيات المرصودة في التنبيهات",
+            },
+            caption: "لقطات شاشة من CyberThreatX v1.2 أثناء تحليل سجلات أحداث Windows تجريبية.",
+            openFull: "فتح بالحجم الكامل",
+            moreTitle: "مشاريع أخرى",
+            items: [
+                {
+                    name: "CyberGuardX — منصة تقييم أمني",
+                    period: "2026",
+                    summary: "منصة تقييم أمان على الويب تحاكي سير عمل اختبار الاختراق الواقعي.",
+                    highlights: [
+                        "بناء وحدة كشف اختراق البريد الإلكتروني مع مطابقة قواعد بيانات بيانات الاعتماد المسربة.",
+                        "تنفيذ كشف عناوين التصيد باستخدام التعلم الآلي.",
+                        "تصميم محلل قوة كلمات المرور باستخدام تقييم مخاطر قائم على الإنتروبيا.",
+                        "إنشاء ماسح آلي لثغرات OWASP Top 10 مع ترتيب المخاطر وتوجيهات المعالجة.",
+                    ],
+                    tags: ["Python", "التعلم الآلي", "OWASP", "التقارير"],
+                },
+                {
+                    name: "ReconMaster — إطار استطلاع",
+                    period: "2026",
+                    summary: "إطار استطلاع آلي نمطي مع تعداد النطاقات الفرعية المتوازي واكتشاف الخدمات.",
+                    highlights: [
+                        "دمج مسح Nmap واكتشاف خدمات HTTP وتعداد حاويات السحابة مع تقارير منظمة.",
+                        "تصميم بنية غير متزامنة باستخدام FastAPI وAsyncIO وPlaywright مع ضوابط التخفي.",
+                        "تنفيذ تدوير البروكسي وتحديد المعدل لاستطلاع واسع النطاق وموثوق.",
+                    ],
+                    tags: ["FastAPI", "AsyncIO", "Playwright", "Nmap"],
+                },
+                {
+                    name: "الأبحاث الأمنية ومحاكاة المختبرات",
+                    period: "2025 – حتى الآن",
+                    summary: "اختبارات اختراق محاكاة في بيئات معملية خاضعة للرقابة.",
+                    highlights: [
+                        "تحليل حركة مرور الشبكة والكشف عن الشذوذ باستخدام Wireshark.",
+                        "ممارسة مسح الثغرات واستغلالها باستخدام إطار Metasploit.",
+                        "تحقيقات OSINT ورسم خرائط سطح الهجوم.",
+                    ],
+                    tags: ["Kali Linux", "Wireshark", "Metasploit", "OSINT"],
+                },
+            ],
+            moreOnGithub: "المزيد على GitHub",
         },
         skills: {
-            title: "الترسانة التقنية",
+            title: "المهارات التقنية",
+            intro: "مهارات هندسية وأمنية أستخدمها يوميًا.",
             groups: [
+                {
+                    title: "SOC / هندسة الكشف",
+                    icon: RadarIcon,
+                    featured: true,
+                    skills: ["Sigma", "MITRE ATT&CK", "سجلات أحداث Windows", "ارتباط التنبيهات"],
+                },
+                {
+                    title: "هندسة البرمجيات",
+                    icon: CodeBracketIcon,
+                    skills: [
+                        "Java",
+                        "Python",
+                        "C / C++",
+                        "SQL",
+                        "Bash",
+                        "البرمجة كائنية التوجه",
+                        "دورة حياة تطوير البرمجيات",
+                        "البرمجة الآمنة",
+                    ],
+                },
+                {
+                    title: "التطوير المتكامل وتطبيقات الهاتف",
+                    icon: DevicePhoneMobileIcon,
+                    skills: [
+                        "Spring Boot",
+                        "React",
+                        "React Native",
+                        "FastAPI",
+                        "Flask",
+                        "واجهات REST",
+                        "JWT",
+                        "RBAC",
+                        "تكامل الذكاء الاصطناعي",
+                    ],
+                },
+                {
+                    title: "الاختبار والجودة",
+                    icon: BeakerIcon,
+                    skills: ["JUnit", "Mockito", "اختبار الوحدات", "تصحيح الأخطاء", "أساسيات CI/CD"],
+                },
                 {
                     title: "الأمن الهجومي",
                     icon: BugAntIcon,
@@ -504,150 +780,51 @@ export const copy = {
                     ],
                 },
                 {
-                    title: "البرمجة والأتمتة",
-                    icon: CodeBracketIcon,
-                    skills: [
-                        "Python (الأتمتة الأمنية)",
-                        "Bash Scripting",
-                        "C / C++",
-                        "SQL / NoSQL",
-                        "Assembly (أساسيات)",
-                    ],
-                },
-                {
-                    title: "السحابة وDevOps",
+                    title: "السحابة والبيانات والأنظمة",
                     icon: CloudIcon,
                     skills: [
                         "أساسيات AWS",
-                        "حاويات Docker",
-                        "إدارة النسخ Git",
-                        "مفاهيم CI/CD",
-                    ],
-                },
-                {
-                    title: "أنظمة التشغيل",
-                    icon: ComputerDesktopIcon,
-                    skills: ["Linux (Debian/RedHat)", "Windows Server", "Active Directory"],
-                },
-                {
-                    title: "هندسة البرمجيات",
-                    icon: CodeBracketIcon,
-                    skills: [
-                        "Java",
-                        "Python",
-                        "C / C++",
-                        "SQL",
-                        "Bash",
-                        "البرمجة كائنية التوجه",
-                        "دورة حياة تطوير البرمجيات",
-                        "البرمجة الآمنة",
-                    ],
-                },
-                {
-                    title: "التطوير المتكامل وتطبيقات الهاتف",
-                    icon: ComputerDesktopIcon,
-                    skills: [
-                        "Spring Boot",
-                        "React",
-                        "React Native",
-                        "FastAPI",
-                        "Flask",
-                        "واجهات REST",
-                        "JWT",
-                        "RBAC",
-                    ],
-                },
-                {
-                    title: "الاختبار والسحابة والأدوات",
-                    icon: CloudIcon,
-                    skills: [
+                        "Docker",
+                        "Git",
+                        "النشر السحابي",
                         "MySQL",
                         "PostgreSQL",
-                        "JUnit",
-                        "Mockito",
-                        "اختبار الوحدات",
-                        "تصحيح الأخطاء",
-                        "أساسيات CI/CD",
-                        "النشر السحابي",
-                        "تكامل الذكاء الاصطناعي",
-                        "Git",
-                        "Docker",
-                        "Linux",
+                        "SQL / NoSQL",
+                        "Linux (Debian/RedHat)",
+                        "Windows Server",
+                        "Active Directory",
                     ],
                 },
             ],
         },
-        experience: {
-            title: "الخبرات والمشاريع",
-            items: [
-                {
-                    title: "Penril Datability (M) Sdn Bhd — متدرب هندسة برمجيات (2026)",
-                    description:
-                        "بناء تطبيقات مصرفية متكاملة وتجارب للهواتف وأداة لتحليل السجلات بمساعدة الذكاء الاصطناعي مع تطبيق ممارسات الهندسة الآمنة.",
-                    highlights: [
-                        "بناء تطبيق مصرفي متكامل باستخدام Spring Boot وReact وMySQL مع واجهات REST ومصادقة JWT والتحكم في الوصول RBAC وإدارة الحسابات والتحويلات المالية.",
-                        "تطوير تطبيق React Native متكامل مع الواجهة الخلفية، يتضمن المصادقة وعرض الحسابات وسجل المعاملات والتحويلات وميزات الملف الشخصي.",
-                        "إجراء اختبارات اختراق مصرح بها وتعزيز الأمان لمعالجة مشكلات التحكم في الوصول والتعامل غير الآمن مع الملفات وإعدادات الأمان الخاطئة وثغرات التبعيات.",
-                        "المساهمة في أداة داخلية لتحليل السجلات بمساعدة الذكاء الاصطناعي عبر معالجة السجلات وتكامل الواجهتين الأمامية والخلفية وميزات التحليل والاختبار.",
-                        "تنفيذ اختبارات وحدات لطبقة الخدمات باستخدام JUnit وMockito وتحسين معالجة الأخطاء والإعدادات والتوثيق التقني.",
-                    ],
-                },
-                {
-                    title: "CyberGuardX — قائد المشروع والمطور (2026)",
-                    description:
-                        "تطوير منصة تقييم أمان الويب القائمة على الويب التي تحاكي سير عمل اختبار الاختراق في العالم الحقيقي.",
-                    highlights: [
-                        "بناء وحدة الكشف عن اختراق البريد الإلكتروني مع مرجعية لقواعد بيانات البيانات المخترقة.",
-                        "تنفيذ نظام الكشف عن عناوين URL للتصيد باستخدام التعلم الآلي.",
-                        "تصميم محلل قوة كلمات المرور باستخدام حساب الإنتروبيا وتقييم المخاطر.",
-                        "إنشاء ماسح ضوئي لثغرات OWASP Top 10 بشكل آلي مع توجيهات للمعالجة.",
-                        "إصدار تقارير أمان منظمة تتماشى مع أفضل الممارسات في الصناعة.",
-                    ],
-                },
-                {
-                    title: "EvoTech — المؤسس والقائد التقني (2024)",
-                    description:
-                        "تقديم تطبيقات ويب آمنة وبنية تحتية لتقنية المعلومات لأكثر من 50 عميلًا.",
-                    highlights: [
-                        "تقليص التعرض للثغرات من خلال ممارسات SDLC الآمنة وتعزيز الأمان.",
-                        "الكشف عن حملات التصيد وهجمات الهندسة الاجتماعية والتخفيف من حدتها.",
-                        "إدارة فرق تقنية متعددة الوظائف عن بعد ونشر المشاريع.",
-                    ],
-                },
-                {
-                    title: "الأبحاث الأمنية ومحاكاة المختبرات (2025 – حتى الآن)",
-                    description:
-                        "إجراء اختبارات اختراق محاكاة في بيئات معملية خاضعة للرقابة.",
-                    highlights: [
-                        "تحليل حركة مرور الشبكة والكشف عن الشذوذ باستخدام Wireshark.",
-                        "تنفيذ استغلال الثغرات والمسح باستخدام إطار عمل Metasploit.",
-                        "ممارسة تحقيقات OSINT وتقنيات رسم خرائط سطح الهجوم.",
-                    ],
-                },
-                {
-                    title: "CyberThreatX (v1.0) — منصة SOC متكاملة (2026)",
-                    description:
-                        "تطوير منصة SOC خفيفة مع استيعاب السجلات في الوقت الفعلي والكشف القائم على Sigma وتسجيل الشذوذ بالتعلم الآلي.",
-                    highlights: [
-                        "بناء لوحة معلومات Flask مع فرز التنبيهات و RBAC ومحرك الارتباط وإثراء استخبارات التهديدات.",
-                        "تنفيذ خط أنابيب الكشف القائم على Sigma مع تحليل السجلات في الوقت الفعلي.",
-                        "حاوية المنصة باستخدام Docker للنشر القابل للتوسع والجاهز للإنتاج.",
-                    ],
-                },
-                {
-                    title: "ReconMaster — إطار استطلاع متقدم (2026)",
-                    description:
-                        "تطوير إطار استطلاع آلي نمطي مع تعداد النطاقات الفرعية المتوازي واكتشاف الخدمات.",
-                    highlights: [
-                        "دمج مسح Nmap واكتشاف خدمات HTTP وتعداد حاويات السحابة مع تقارير منظمة.",
-                        "تصميم بنية غير متزامنة قابلة للتوسع باستخدام FastAPI و Asyncio و Playwright.",
-                        "تنفيذ تدوير البروكسي وتحديد المعدل وتقنيات التهرب للاستطلاع واسع النطاق.",
-                    ],
-                },
+        education: {
+            title: "التعليم",
+            degree: "بكالوريوس علوم الحاسب (مع مرتبة الشرف) في الأمن السيبراني",
+            school: "جامعة الوسائط المتعددة (MMU)، ماليزيا",
+            period: "2023 – 2027",
+            award: "قائمة العميد، 2025",
+            focusLabel: "المقررات ذات الصلة",
+            coursework: [
+                "القرصنة الأخلاقية واختبار الاختراق",
+                "أساسيات الأمن السيبراني",
+                "أمن الشبكات",
+                "التشفير وأمن البيانات",
+                "أساسيات هندسة البرمجيات",
+                "البرمجة كائنية التوجه وهياكل البيانات",
+                "تصميم الخوارزميات وتحليلها",
+                "أساسيات قواعد البيانات",
+                "شبكات الحاسوب",
             ],
+        },
+        certifications: {
+            title: "الشهادات",
+            description:
+                "اعتمادات موثقة في الأمن السيبراني والدفاع عن الشبكات والتقنية. افتح أي شهادة لعرض النسخة الأصلية.",
+            view: "عرض الشهادة",
+            badgesTitle: "الشارات الرقمية",
         },
         languages: {
-            title: "اللغات والكفاءات",
+            title: "اللغات ونقاط القوة",
             languagesLabel: "اللغات",
             softSkillsLabel: "الكفاءات المهنية",
             list: [
@@ -665,21 +842,20 @@ export const copy = {
         },
         objective: {
             title: "الهدف المهني",
-            text: "مهندس أمن سيبراني طموح أبحث عن دور مليء بالتحديات في العمليات الأمنية (SOC)، أو اختبار الاختراق، أو هندسة الأمن. ملتزم بتطبيق المعرفة الأكاديمية الصارمة والخبرة المعملية العملية لتعزيز الوضع الأمني للمؤسسات والدفاع ضد التهديدات السيبرانية المتطورة.",
+            text: "أسعى إلى دور في هندسة البرمجيات أو هندسة الأمن أبني فيه أنظمة آمنة وأدوات كشف، مدعومًا بخبرة تدريب عملية في التطوير المتكامل وتطبيقات الهاتف وأمن التطبيقات.",
         },
         contact: {
-            title: "التواصل",
+            title: "لنعمل معًا",
             intro:
-                "منفتح للفرص في هندسة الأمن السيبراني، تحليل SOC، والبحث الأمني. دعنا نؤمن المستقبل معًا.",
+                "منفتح للفرص في هندسة البرمجيات وهندسة الأمن السيبراني والبحث الأمني. أسرع وسيلة للتواصل هي البريد الإلكتروني.",
             focusLabel: "التركيز الحالي",
             currentFocus:
-                "تطوير تقنيات الكشف المتقدمة في CyberGuard، وتوسيع CyberThreatX إلى منصة SOC جاهزة للإنتاج، وتعزيز قدرات الاستطلاع الهجومي في ReconMaster.",
+                "العمل على تطوير تقنيات الكشف المتقدمة في CyberGuard، وتوسيع CyberThreatX بمزيد من قواعد الكشف والتكاملات، وتعزيز قدرات الاستطلاع الهجومي في ReconMaster.",
+            email: "البريد الإلكتروني",
+            phone: "الهاتف",
+            copy: "نسخ البريد",
+            copied: "تم النسخ!",
         },
-        focusAreas: [
-            "أمن الشبكات",
-            "تحليل التهديدات",
-            "التدقيق الأمني",
-            "الاستجابة للحوادث",
-        ],
+        backToTop: "العودة للأعلى",
     },
-} as const;
+};
