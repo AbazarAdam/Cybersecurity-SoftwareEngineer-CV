@@ -24,7 +24,7 @@ export const site = {
     phoneHref: "tel:+60175803025",
     github: "https://github.com/AbazarAdam",
     linkedin: "https://www.linkedin.com/in/abazaradam",
-    cv: "/certificates/MyCV-Abazar.pdf?v=2026",
+    cv: "/certificates/MyCV-Abazar.pdf?v=20261226",
 };
 
 export const projectRepos = [
