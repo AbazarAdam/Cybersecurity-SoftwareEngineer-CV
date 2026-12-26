@@ -1,33 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono, Orbitron } from "next/font/google";
+import { fontVariables } from "./fonts";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic", "latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 const siteUrl = "https://www.abazaradam.me";
 const title = "Abazar Adam | Software Engineer & Cybersecurity Engineer";
@@ -121,7 +94,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${orbitron.variable} ${jetBrainsMono.variable} ${plexArabic.variable} antialiased`}
+        className={`${fontVariables} antialiased`}
       >
         {children}
       </body>
