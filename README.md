@@ -1,5 +1,9 @@
 # Abazar Adam Portfolio — Software & Cybersecurity Engineering
 
+**Live site:** https://www.abazaradam.me
+
+![Portfolio home page](docs/screenshot.png)
+
 ## 🛡️ Project Overview
 This is a professional portfolio website for Abazar Adam, a Software Engineer and Cybersecurity Engineer. It showcases full-stack and mobile development, secure engineering, certifications, and security projects with dual-language support (English and Arabic).
 
@@ -10,9 +14,9 @@ The platform highlights offensive and defensive security skills, hands-on lab si
 - **Certificates Carousel**: A premium, seamless infinite-scrolling carousel displaying professional certifications (Fortinet, Cisco, etc.).
 - **Dual-Language Support**: Full English and Arabic localization with RTL layout support.
 - **Cybersecurity Projects**: Detailed showcase of security initiatives, including:
-    - **CyberGuardX**: AI-driven web security assessment platform with ML phishing detection and OWASP scanner.
+    - **CyberGuardX**: Self-hosted toolkit that checks websites, links, emails and passwords, with explained scores and suggested fixes.
     - **CyberThreatX (v1.2)**: Flask/SQLite SOC-in-a-Box platform with real-time EVTX/JSON/CSV ingestion, 88 Sigma rules mapped to MITRE ATT&CK, alert correlation, explainable anomaly scoring, RBAC, OTX threat-intel enrichment, and Docker-ready packaging ([source](https://github.com/AbazarAdam/CyberThreatX)). The portfolio features it with dashboard and ATT&CK matrix screenshots.
-    - **ReconMaster**: Advanced automated reconnaissance framework with parallel enumeration and stealth controls.
+    - **ReconMaster**: Self-hosted attack surface mapping tool that ranks what to fix first.
     - **EvoTech**: Security-focused tech services firm delivering secure solutions to 50+ clients.
     - **Fawrico Platform**: Cybersecurity consultancy and QA work focusing on security assessments, vulnerability analysis, and platform reliability improvements.
 - **Digital Badges**: Interactive gallery of earned badges (Ethical Hacker, ISC2 Candidate, FortiGate Operator, Cyber Threat Management, Network Defense).
