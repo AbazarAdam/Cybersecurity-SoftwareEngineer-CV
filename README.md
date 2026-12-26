@@ -52,8 +52,8 @@ The project follows a modular Next.js App Router structure:
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/AbazarAdam/abazar-portfolio.git
-    cd abazar-portfolio
+    git clone https://github.com/AbazarAdam/Cybersecurity-SoftwareEngineer-CV.git
+    cd Cybersecurity-SoftwareEngineer-CV
     ```
 
 2.  **Install dependencies:**
